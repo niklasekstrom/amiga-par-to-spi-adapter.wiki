@@ -18,13 +18,13 @@ Hardware diagram:
 ```
 
 At the hardware level, I make the following assumptions:
-* The hardware adapter has one or many **units**. Each unit connects to one SPI device.
+* The hardware adapter has one or many **units**. Each unit connects to one SPI device. The units are numbered 0, .., N-1.
   * It may be possible to share the MOSI/MISO/SCLK pins between units, as long as there is one slave select (SS) pin for each unit.
 * It is assumed that each unit has some number of GPIO pins.
   * Often some GPIO pins are needed for handshaking or out-of-band communication (such as the card detect pin on an sd card SPI module).
   * The number of GPIO pins per unit should be between 0 and 8, and the number of pins should be possible to read using the driver.
-  * GPIO pins could be set as inputs or outputs. The hardware/driver may limit that certain GPIO pins can only be input or output, and that should be possible to find out from a call to the driver.
-  * It should be possible to set input pins to generate interrupts. An interrupt can be set to trigger at one of the following conditions (limitations may apply): LEVEL_HIGH, LEVEL_LOW, EDGE_RISE, EDGE_FALL. Again, the driver/hardware may limit which pins can be used for interrupts, and what trigger events are supported, and this can be found out from the driver. 
+  * GPIO pins could be configured as inputs or outputs. The hardware/driver may limit that certain GPIO pins can only be input or output, and that should be possible to find out from a call to the driver.
+  * It should be possible to configure input pins to generate interrupts. An interrupt can be set to trigger at one of the following conditions (limitations may apply): LEVEL_HIGH, LEVEL_LOW, EDGE_RISE, EDGE_FALL. Again, the driver/hardware may limit which pins can be used for interrupts, and what trigger events are supported, and this can be found out from the driver. 
 
 A device driver, here referred to as _spi.device_, is written for each hardware design. This driver has a uniform interface that abstracts the implementation details of the hardware.
 
@@ -51,12 +51,13 @@ The API functions and commands defined by spi.device are:
 * Close(ioRequest)
 * BeginIO(ioRequest) - Request the execution of a command. The commands are:
   * CMD_GET_CAPS - Return a structure with the capabilities of the unit, e.g., min/max baud rate, shared/individual SPI lines.
-  * CMD_SET_BAUDRATE - Set the baudrate.
+  * CMD_SET_MODE - Set the mode that determines SPI phase and polarity.
+  * CMD_SET_BAUDRATE - Set the baudrate to the closest rate supported by the hardware, no higher than the rate specified, and return the actual rate that was set.
   * CMD_ACQUIRE_SPI - Acquire the SPI lines (MOSI/MISO/SCLK) for this unit. If the SPI lines are not shared between units then multiple units may acquire their SPI lines concurrently.
   * CMD_RELINQUISH_SPI - Relinquish the SPI lines.
   * CMD_SLAVE_SELECT - Assert or negate the slave select pin.
-  * CMD_READ - Perform a SPI read transaction.
-  * CMD_WRITE - Perform a SPI write transaction.
+  * CMD_READ - Perform a SPI read transfer.
+  * CMD_WRITE - Perform a SPI write transfer.
 * AbortIO(ioRequest)
 
 The GPIO functionality is accessed using the following functions:
