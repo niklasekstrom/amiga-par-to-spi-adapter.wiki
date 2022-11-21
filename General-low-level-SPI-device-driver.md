@@ -18,7 +18,9 @@ Hardware diagram:
 ```
 
 At the hardware level, I make the following assumptions:
-* The hardware adapter has one or many **units**. Each unit connects to one SPI device. The units are numbered 0, .., N-1.
+* The hardware adapter has one or many **units**.
+  * The units are numbered 0, .., N-1.
+  * Each unit connects to one SPI device.
   * It may be possible to share the MOSI/MISO/SCLK pins between units, as long as there is one slave select (SS) pin for each unit.
 * It is assumed that each unit has some number of GPIO pins.
   * Often some GPIO pins are needed for handshaking or out-of-band communication (such as the card detect pin on an sd card SPI module).
