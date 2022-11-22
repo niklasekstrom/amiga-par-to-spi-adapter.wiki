@@ -34,17 +34,17 @@ For each kind of SPI device, a higher level device driver is written. Higher lev
 
 Software diagram:
 ```
-|-------------------|
-| fat95 file system |
-|-------------------|
-         |
-  |--------------|
-  | spisd.device |
-  |--------------|
-         |
-   |------------|
-   | spi.device |
-   |------------|
+  |----------|    |--------------|
+  | fat95 FS |    | TCP/IP stack |
+  |----------|    |--------------|
+       |                 |
+|--------------|  |---------------|
+| spisd.device |  | spieth.device |
+|--------------|  |---------------|
+         |             |
+     |--------------------|
+     |     spi.device     |
+     |--------------------|
 ```
 
 The API functions and commands defined by spi.device are:
