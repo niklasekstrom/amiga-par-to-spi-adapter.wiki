@@ -71,7 +71,7 @@ The GPIO functionality is accessed using the following functions:
 * GpioPutMasked(ioRequest, mask, value) - Set the values of masked output pins.
 * GpioGet(ioRequest, pin) - Read an input pin.
 * GpioGetAll(ioRequest) - Read all input pins.
-* GpioSetIrqEnabledMasked(ioRequest, mask, enabled) - Set IRQ enabled for masked input pins.
+* GpioSetIrqEnabled(ioRequest, pin, eventMask, enabled) - Enable/disable certain events for input pin.
 * GpioSetIrqEventsMasked(ioRequest, mask, events) - Set IRQ events for masked input pins.
 * GpioSetIrqCallback(ioRequest, intServer) - Setup an interrupt server routine.
 
